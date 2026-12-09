@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Crystal People
 
-## Getting Started
+A monthly review tool where managers score their team, write clear feedback, and let AI check that each score matches the comment before it is sent. Employees see their progress over time.
 
-First, run the development server:
+**Live site:** https://soumyajit-crystal-people.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Manager and employee sign-in
+- Monthly score and written feedback for each person
+- **Check with AI**: flags comments that don't match the score
+- **Save review**: stores reviews in a Supabase Postgres database
+- Employee timeline of past reviews
+- **Summarise my progress**: AI summary of an employee's reviews
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tech stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (frontend and API routes)
+- Supabase (Postgres database)
+- Groq API (AI checks and summaries)
+- Vercel (hosting)
 
-## Learn More
+## Demo accounts
 
-To learn more about Next.js, take a look at the following resources:
+| Role | Username | Password |
+|------|----------|----------|
+| Manager | manager | manager123 |
+| Employee | soum | pass123 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This is a prototype, so accounts are fixed in the code. In production, HR would create accounts and people would sign in with company SSO or Supabase Auth.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run locally
 
-## Deploy on Vercel
+1. Clone the repo:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+        git clone https://github.com/soumyajitpaul748/soumyajit-crystal-people.git
+        cd soumyajit-crystal-people
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Install packages:
+
+        npm install
+
+3. Create a file named `.env.local` in the project root with:
+
+        NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+        NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_key
+        GROQ_API_KEY=your_groq_key
+
+4. Start the app:
+
+        npm run dev
+
+5. Open http://localhost:3000
+
+## Limitations and next steps
+
+- Replace hardcoded accounts with real authentication
+- Add Supabase row-level security so people only see their own data
+- Add tests and error handling for AI failures

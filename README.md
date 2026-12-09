@@ -4,6 +4,9 @@ A monthly review tool where managers score their team, write clear feedback, and
 
 **Live site:** https://soumyajit-crystal-people.vercel.app
 
+
+![Crystal People screenshot](soumyajit-crystal-people.vercel.app_manager.png)
+
 ## Features
 
 - Manager and employee sign-in
